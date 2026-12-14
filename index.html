@@ -300,7 +300,8 @@ const SITE = {
       meta: "Paid Media & Lead Nurture · 2020",
       title: "Local Attorney Lead Generation & Follow-Up",
       lead: "Ran Facebook and Google PPC campaigns to find new clients for a local law practice. Each lead got an automated text reminder, follow-up, and appointment confirmation, and the team tracked everything in a live CRM dashboard.",
-      stats: [["96K", "Impressions per $2,000 spent (average)"], ["2,803", "People who clicked or engaged per $2,000"], ["204", "Leads per $2,000 spent"], ["17%", "Of leads booked a consultation"], ["25%", "Closing ratio on appointments"], ["9", "Sales from the campaign"]],
+      stats: [["96K", "Impressions per $2,000 spent (average)"], ["2,803", "People who clicked or engaged per $2,000"], ["204", "Leads per $2,000 spent"], ["17%", "Of leads booked a consultation"], ["25%", "Closing ratio on appointments"], ["9", "Sales from the ads and lead campaigns"]],
+      link: "case-study-lead-generation.html",
       shots: []
     },
     {
@@ -353,7 +354,7 @@ $("cert2").src = IMG2.cert2;
 $("gads").src = IMG2.gads;
 $("abuy").src = IMG2.abuy;
 $("letter").src = IMG2.letter;
-$("caselist").innerHTML = SITE.cases.map(c => `<article class="card case reveal"><div class="tag">${esc(c.meta)}</div><h3>${esc(c.title)}</h3><p class="lead">${esc(c.lead)}</p><div class="stats">${c.stats.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>${c.shots.length ? `<div class="shots${c.phones ? " phones" : ""}">${c.shots.map(([k, cap]) => `<figure><img src="${IMG[k] || IMG2[k]}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>` : ""}</article>`).join("");
+$("caselist").innerHTML = SITE.cases.map(c => `<article class="card case reveal"><div class="tag">${esc(c.meta)}</div><h3>${esc(c.title)}</h3><p class="lead">${esc(c.lead)}</p><div class="stats">${c.stats.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>${c.link ? `<p><a class="btn" href="${c.link}">View the full 7-page case study →</a></p>` : ""}${c.shots.length ? `<div class="shots${c.phones ? " phones" : ""}">${c.shots.map(([k, cap]) => `<figure><img src="${IMG[k] || IMG2[k]}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>` : ""}</article>`).join("");
 
 $("copy").onclick = e => {
   const url = location.href;
